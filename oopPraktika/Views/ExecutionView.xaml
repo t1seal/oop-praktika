@@ -1,0 +1,70 @@
+<UserControl x:Class="oopPraktika.Views.ExecutionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid Margin="12">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*"/>
+      <ColumnDefinition Width="12"/>
+      <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+
+    <Border Grid.Column="0" Background="#FAFAFA" Padding="12" CornerRadius="4" BorderBrush="#E0E0E0" BorderThickness="1">
+      <StackPanel>
+        <TextBlock Text="Режим виконання тренування" FontSize="16" FontWeight="Bold" Margin="0,0,0,12"/>
+        <TextBlock Text="Оберіть тренування" Style="{StaticResource FormLabel}"/>
+        <ComboBox ItemsSource="{Binding Workouts}"
+                  SelectedValue="{Binding SelectedWorkoutId}"
+                  SelectedValuePath="Id"
+                  DisplayMemberPath="Name" Margin="0,0,0,12"/>
+        <TextBlock Text="Поточна вправа" Style="{StaticResource FormLabel}"/>
+        <ComboBox ItemsSource="{Binding Exercises}"
+                  SelectedValue="{Binding CurrentExerciseId, Mode=TwoWay}"
+                  SelectedValuePath="Id"
+                  DisplayMemberPath="Exercise.Name"
+                  Margin="0,0,0,8"/>
+        <TextBlock Margin="0,0,0,8">
+          <Run Text="Підхід "/>
+          <Run Text="{Binding CurrentSet}" FontWeight="Bold"/>
+          <Run Text=" з "/>
+          <Run Text="{Binding CurrentExercise.Sets}" FontWeight="Bold"/>
+        </TextBlock>
+        <Button Content="Відкрити відео" Command="{Binding OpenVideoCommand}" HorizontalAlignment="Left"/>
+      </StackPanel>
+    </Border>
+
+    <StackPanel Grid.Column="2">
+      <Border Background="#FAFAFA" Padding="12" CornerRadius="4" BorderBrush="#E0E0E0" BorderThickness="1" Margin="0,0,0,12">
+        <StackPanel>
+          <TextBlock Text="Запис результату" FontSize="16" FontWeight="Bold" Margin="0,0,0,12"/>
+          <TextBlock Text="Підходи" Style="{StaticResource FormLabel}"/>
+          <TextBox Text="{Binding ActualSets}" Width="70"/>
+          <TextBlock Text="Повтори" Style="{StaticResource FormLabel}"/>
+          <TextBox Text="{Binding ActualReps}" Width="70"/>
+          <TextBlock Text="Вага (кг)" Style="{StaticResource FormLabel}"/>
+          <TextBox Text="{Binding ActualWeight}" Width="70"/>
+          <TextBlock Text="Нотатки" Style="{StaticResource FormLabel}"/>
+          <TextBox Text="{Binding LogNotes}" Height="50" TextWrapping="Wrap"/>
+          <Button Content="Записати підхід" Command="{Binding LogSetCommand}" Style="{StaticResource BtnSave}" Margin="0,8,0,0"/>
+        </StackPanel>
+      </Border>
+
+      <Border Background="#E3F2FD" Padding="12" CornerRadius="6" Margin="0,0,0,12">
+        <StackPanel>
+          <TextBlock Text="Таймер відпочинку" FontWeight="Bold" FontSize="14"/>
+          <TextBlock Text="Тривалість (сек)" Style="{StaticResource FormLabel}"/>
+          <TextBox Text="{Binding RestSeconds}" Width="80"/>
+          <TextBlock FontSize="32" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,8"
+                     Text="{Binding TimerDisplay}"/>
+          <TextBlock Text="{Binding TimerStatus}" HorizontalAlignment="Center" Foreground="#1565C0"/>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+            <Button Content="Старт" Command="{Binding StartRestTimerCommand}" Style="{StaticResource BtnAdd}"/>
+            <Button Content="Стоп" Command="{Binding StopRestTimerCommand}" Style="{StaticResource BtnDelete}"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <Button Content="Завершити тренування" Command="{Binding CompleteWorkoutCommand}"
+              HorizontalAlignment="Stretch" Background="#FF9800" Foreground="White"/>
+    </StackPanel>
+  </Grid>
+</UserControl>

@@ -1,0 +1,37 @@
+<UserControl x:Class="oopPraktika.Views.StatisticsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid Margin="12">
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,24">
+        <Button Content="◀" Command="{Binding PreviousMonthCommand}" Width="40"/>
+        <TextBlock Text="{Binding MonthTitle}" FontSize="22" FontWeight="Bold" VerticalAlignment="Center" Margin="16,0"/>
+        <Button Content="▶" Command="{Binding NextMonthCommand}" Width="40"/>
+      </StackPanel>
+
+      <UniformGrid Columns="3" Width="600">
+        <Border Background="#E8F5E9" Padding="20" Margin="8" CornerRadius="8">
+          <StackPanel HorizontalAlignment="Center">
+            <TextBlock Text="Загальний тоннаж" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+            <TextBlock Text="{Binding TotalTonnage, StringFormat={}{0:N0} кг}" FontSize="28" FontWeight="Bold"
+                       Foreground="#2E7D32" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+          </StackPanel>
+        </Border>
+        <Border Background="#E3F2FD" Padding="20" Margin="8" CornerRadius="8">
+          <StackPanel HorizontalAlignment="Center">
+            <TextBlock Text="Кількість тренувань" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+            <TextBlock Text="{Binding WorkoutCount}" FontSize="28" FontWeight="Bold"
+                       Foreground="#1565C0" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+          </StackPanel>
+        </Border>
+        <Border Background="#FFF3E0" Padding="20" Margin="8" CornerRadius="8">
+          <StackPanel HorizontalAlignment="Center">
+            <TextBlock Text="Завершених" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+            <TextBlock Text="{Binding CompletedCount}" FontSize="28" FontWeight="Bold"
+                       Foreground="#E65100" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+          </StackPanel>
+        </Border>
+      </UniformGrid>
+    </StackPanel>
+  </Grid>
+</UserControl>
